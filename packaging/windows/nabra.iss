@@ -36,6 +36,7 @@ Source: "{#SrcDir}\Standalone\Nabra.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SrcDir}\VST3\Nabra.vst3\*"; DestDir: "{commoncf64}\VST3\Nabra.vst3"; Flags: ignoreversion recursesubdirs createallsubdirs; Tasks: vst3
 Source: "..\..\README.md"; DestDir: "{app}"; Flags: isreadme
 Source: "..\..\docs\HELP.md"; DestDir: "{app}"
+Source: "..\..\docs\manual\nabra Manual.pdf"; DestDir: "{app}"
 
 [Icons]
 Name: "{group}\Nabra"; Filename: "{app}\Nabra.exe"

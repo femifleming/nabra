@@ -86,6 +86,7 @@ jobs:
           lipo -info dist/stage/Nabra.app/Contents/MacOS/Nabra
           cp README.md LICENSE dist/stage/
           cp docs/HELP.md dist/stage/HELP.md
+          cp "docs/manual/nabra Manual.pdf" dist/stage/
           (cd dist/stage && zip -qry "../Nabra-$VERSION-macOS.zip" .)
           ls -la dist
 
@@ -98,6 +99,7 @@ jobs:
           Copy-Item -Recurse "$env:OUT/VST3/Nabra.vst3" dist/stage/
           Copy-Item README.md, LICENSE dist/stage/
           Copy-Item docs/HELP.md dist/stage/
+          Copy-Item "docs/manual/nabra Manual.pdf" dist/stage/
           Compress-Archive -Path dist/stage/* -DestinationPath "dist/Nabra-$env:VERSION-Windows.zip"
           $src = (Resolve-Path "$env:OUT").Path
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
@@ -120,7 +122,7 @@ jobs:
             cp "packaging/linux/icons/${s}x${s}/nabra.png" "$P/share/icons/hicolor/${s}x${s}/apps/nabra.png"
           done
           install -m 755 packaging/linux/install.sh "$P/install.sh"
-          cp README.md LICENSE docs/HELP.md "$P/"
+          cp README.md LICENSE docs/HELP.md "docs/manual/nabra Manual.pdf" "$P/"
           tar -C dist -czf "$P.tar.gz" "$(basename "$P")"
           # smoke test the installer and the app in a throwaway HOME
           H=$(mktemp -d); HOME=$H "$P/install.sh"

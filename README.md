@@ -14,6 +14,7 @@
 <p align="center">
   <a href="https://github.com/femifleming/nabra/releases/latest"><b>Download</b></a> ·
   <a href="#install">Install</a> ·
+  <a href="docs/manual/nabra%20Manual.pdf"><b>Manual (PDF)</b></a> ·
   <a href="docs/HELP.md">Help</a> ·
   <a href="#the-thesis">Peter Blasser's thesis</a>
 </p>
@@ -148,7 +149,7 @@ It needs ALSA, FreeType, fontconfig and X11, which nearly every desktop distro a
 | Theme | **COLOUR** switches between thesis photos and colour board scans |
 | Help | **? HELP**, or right-click a board |
 
-The full manual, with every module and every patch point, is in **[docs/HELP.md](docs/HELP.md)**.
+The full manual, with every module and every patch point, is **[nabra Manual.pdf](docs/manual/nabra%20Manual.pdf)** (also in every download); the same text is in **[docs/HELP.md](docs/HELP.md)** and inside the app under **? HELP**.
 
 ## Build from source
 
@@ -172,6 +173,7 @@ copying into the system plug-in folders.
 
 **Tests:** `build/NabraTest_artefacts/Release/NabraTest <dir>` renders every recipe to WAV and checks the levels.
 `build/NabraSnapshot_artefacts/Release/NabraSnapshot <dir>` renders the GUI (both themes and the help pages) to PNG.
+`python3 docs/manual/make.py` rebuilds the PDF manual from `docs/HELP.md` (needs Chrome).
 CI runs both on all three platforms. Every tag `v*` builds and publishes a release.
 
 ```
